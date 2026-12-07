@@ -1,0 +1,7 @@
+/* Extract of vyomsat.com static/css/components/layout-rhythm.css (v69): only the rules the header, drawer and footer use. Keep in step with that file. */
+/* =========================================================
+   Layout rhythm matched to stareasthealth.com
+   1368px container, 3rem gutter, 128px sections, 80px tight
+   ========================================================= */
+.container-xl{max-width:1368px;--bs-gutter-x:3rem}
+@media (max-width:575.98px){.container-xl{--bs-gutter-x:3rem}}

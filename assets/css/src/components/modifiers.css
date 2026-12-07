@@ -1,0 +1,3 @@
+/* Extract of vyomsat.com static/css/components/modifiers.css (v69): only the rules the header, drawer and footer use. Keep in step with that file. */
+/* the icon sprite is in the page but never shown */
+.svg-sprite{position:absolute;width:0;height:0;overflow:hidden}

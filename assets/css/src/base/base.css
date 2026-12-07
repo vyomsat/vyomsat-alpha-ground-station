@@ -1,0 +1,27 @@
+/* =========================================================
+   Page defaults
+   Element defaults of the documentation page, and the starfield behind it.
+   The header, drawer and footer take the vyomsat.com defaults instead (base/chrome.css).
+   ========================================================= */
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--text-2); font:400 1rem/1.7 var(--f-body); -webkit-font-smoothing:antialiased; }
+a { color:var(--blue-ink); text-underline-offset:3px; text-decoration-thickness:1px; }
+a:hover { color:var(--orange-ink); }
+img { max-width:100%; }
+:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+.container { width:100%; max-width:1368px; margin-inline:auto; padding-inline:clamp(16px,4vw,40px); }
+.skip { position:absolute; left:-999px; top:8px; z-index:100; background:var(--orange); color:#fff; padding:.5rem 1rem; border-radius:999px; }
+.skip:focus { left:16px; }
+.sprite { position:absolute; width:0; height:0; overflow:hidden; }
+svg.i { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+
+/* ---------- sky: starfield canvas and glow behind the whole page, as on vyomsat.com ---------- */
+.sky-grid { position:fixed; inset:0; z-index:-3; pointer-events:none; background:
+    radial-gradient(1200px 700px at 85% -10%,var(--glow-b),transparent 60%),
+    radial-gradient(900px 600px at -10% 30%,var(--glow-o),transparent 60%),
+    var(--bg); }
+html[data-theme="light"] .sky-grid { background:#F5F6F8; }
+#sky { position:fixed; inset:0; width:100%; height:100%; z-index:-2; pointer-events:none; opacity:var(--star); transition:opacity .5s; }

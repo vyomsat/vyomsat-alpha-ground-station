@@ -1,0 +1,43 @@
+/* Extract of vyomsat.com static/css/components/prose-404-footer.css (v69): only the rules the header, drawer and footer use. Keep in step with that file. */
+/* ---------- footer ---------- */
+.site-footer{position:relative;padding:clamp(72px,9vw,120px) 0 2rem;border-top:1px solid var(--line);background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg-2) 90%,transparent) 30%)}
+.ft-cta{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;padding-bottom:clamp(48px,6vw,80px);border-bottom:1px solid var(--line)}
+.ft-big{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,4.8vw,4.3rem);line-height:1.05;letter-spacing:-.01em;margin:0}
+.ft-cta p{color:var(--muted);max-width:52ch;margin:1rem 0 0}
+.ft-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:2.4rem;padding:clamp(44px,5vw,70px) 0}
+.ft-sub{margin-top:2rem}
+.ft-ext .nw{white-space:nowrap}
+.ft-ext i{display:inline-block;margin-left:.35rem;font-size:.8rem;opacity:.7;vertical-align:-.05em;transition:translate .25s var(--ease)}
+.ft-grid h4{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:1.1rem}
+.ft-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
+.ft-grid a{color:var(--text-2);font-size:.95rem}
+.ft-grid a:hover{color:var(--orange-ink)}
+.socials{display:flex;gap:.5rem}
+.socials a{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line-2);color:var(--text-2);font-size:1.2rem;background:var(--glass-2);transition:all .25s}
+.socials a:hover{border-color:var(--orange);transform:translateY(-3px)}
+.ft-mail{display:inline-flex;align-items:center;gap:.55rem;color:var(--text);font-weight:500;margin-bottom:1rem}
+.ft-word{font-family:var(--f-display);font-weight:900;font-size:clamp(3rem,12.6vw,13rem);line-height:.86;letter-spacing:.03em;text-align:center;user-select:none;margin:0 0 1.6rem;white-space:nowrap;overflow:hidden;padding-bottom:.04em}
+/* footer wordmark: quiet ghost outline, as on the Gamma and StarEast sites */
+
+.ft-legal{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.86rem;color:var(--muted);padding-top:1.4rem;border-top:1px solid var(--line);padding-right:76px}
+.ft-legal a{color:var(--muted)} .ft-legal a:hover{color:var(--orange-ink)}
+@media (max-width:991.98px){.ft-grid{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
+@media (max-width:575.98px){.ft-grid{grid-template-columns:1fr}}/* The registered office (Dec 2026): the address in the footer on every page, and the office widget on the contact page */
+.ft-addr{display:flex;gap:.6rem;align-items:flex-start;margin:1.2rem 0 1rem;font-style:normal;font-size:.93rem;line-height:1.6;color:var(--muted);max-width:34ch}
+.ft-addr > i{flex:none;margin-top:.2rem;font-size:1.05rem;color:var(--orange-ink)}
+.ft-addr strong{color:var(--text);font-weight:600}
+html[data-theme="light"] .site-footer .ft-addr strong{color:var(--night-text)}
+
+/* ---------- details ---------- */
+.socials a:hover{background:radial-gradient(70% 55% at 50% -8%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%),linear-gradient(180deg,#FF9433,var(--orange) 50%,#E35A00);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 22px -2px rgba(255,109,0,.6)}
+@media (max-width:575.98px){.ft-legal{padding-right:0;padding-bottom:64px}}
+/* footer: night falls at the end of the page */
+html[data-theme="light"] .site-footer{background:
+  radial-gradient(900px 420px at 50% 100%,rgba(255,109,0,.16),transparent 70%),
+  radial-gradient(700px 380px at 100% 0%,rgba(0,163,255,.18),transparent 70%),
+  linear-gradient(180deg,#0D1A2E 0%,#0A1322 100%);border-top:0}
+html[data-theme="light"] .site-footer::before{display:none}
+html[data-theme="light"] .site-footer a{color:var(--text-2)}
+html[data-theme="light"] .site-footer a:hover{color:var(--orange-2)}
+html[data-theme="light"] .site-footer .ft-mail{color:var(--night-text)}

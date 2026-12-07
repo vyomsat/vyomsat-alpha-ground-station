@@ -1,0 +1,14 @@
+{
+    "name": "ground-station",
+    "private": true,
+    "scripts": {
+        "start": "serve . -l tcp://0.0.0.0:$PORT",
+        "build:css": "node tools/bundle-css.js"
+    },
+    "dependencies": {
+        "serve": "^14.2.3"
+    },
+    "devDependencies": {
+        "lightningcss": "^1.30.1"
+    }
+}

@@ -1,0 +1,47 @@
+/* From vyomsat.com static/css/components/buttons.css (v69), copied by hand. Keep in step with that file. */
+/* ---------- buttons ---------- */
+.btn{--bs-btn-font-family:var(--f-display);font-family:var(--f-display);font-weight:600;font-size:.92rem;letter-spacing:.05em;display:inline-flex;align-items:center;gap:.6rem;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s,color .25s,border-color .25s;white-space:nowrap}
+.btn i{font-size:1.15rem}
+.btn-ignite:hover,.btn-ignite:focus-visible,.btn-ignite:active{border-color:#FF7A14;color:#fff}
+.btn-sm{font-size:.78rem}
+.link-arrow{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--f-display);font-weight:600;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:var(--blue-ink)}
+.link-arrow i{transition:transform .25s var(--ease)}
+.link-arrow:hover i{transform:translateX(4px)}
+.btn-row{display:flex;flex-wrap:wrap;gap:.8rem}
+
+/* ---------- details ---------- */
+.person.compact .btn-row{padding-top:.2rem}
+.btn{border-radius:999px;position:relative;isolation:isolate;overflow:hidden;padding:.9rem 1.6rem}
+.btn-sm{padding:.62rem 1.1rem}
+/* top gloss band */
+.btn::after{content:"";position:absolute;left:0;right:0;top:0;height:62%;pointer-events:none;z-index:-1;
+  background:radial-gradient(58% 100% at 50% 0%,rgba(255,255,255,.42),rgba(255,255,255,.12) 45%,rgba(255,255,255,0) 72%);opacity:.9}
+/* sheen that sweeps across on hover */
+.btn::before{content:"";position:absolute;top:-10%;bottom:-10%;left:-70%;width:45%;transform:skewX(-22deg);pointer-events:none;z-index:-1;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.38),rgba(255,255,255,0));transition:left .75s var(--ease)}
+.btn:hover::before,.btn:focus-visible::before{left:125%}
+@media (prefers-reduced-motion:reduce){.btn::before{display:none}}
+/* ignition orange: liquid gloss */
+.btn-ignite{text-shadow:0 1px 0 rgba(120,40,0,.35)}
+.btn-ignite:hover,.btn-ignite:focus-visible,.btn-ignite:active{transform:translateY(-2px)}
+/* ghost: frosted glass pill with a blue rim */
+.btn-ghost{
+  -webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3)}
+/* telemetry blue: liquid gloss */
+.btn-ghost::after{opacity:.45}
+.btn-ghost:hover,.btn-ghost:focus-visible,.btn-ghost:active{transform:translateY(-2px)}
+
+/* ---------- light mode ---------- */
+html[data-theme="light"] :is(.cta-band,.site-footer) .btn-ghost{color:var(--blue);border-color:var(--blue)}
+html[data-theme="light"] :is(.cta-band,.site-footer) .btn-ghost:hover{color:#33B5FF;border-color:#33B5FF;background:rgba(0,163,255,.12)}
+html[data-theme="light"] .btn-ghost:hover,html[data-theme="light"] .btn-ghost:focus-visible{text-shadow:0 1px 0 rgba(0,40,80,.3)}
+/* dark panels inside the light page keep the dark glass */
+html[data-theme="light"] :is(.cta-band,.site-footer,.viz) .btn-ghost{text-shadow:none}
+html[data-theme="light"] .hero .btn-ghost{text-shadow:none}
+html[data-theme="light"] :is(.hero,.cta-band,.site-footer) .btn-ghost::before{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.38),rgba(255,255,255,0))}
+html[data-theme="light"] :is(.hero,.cta-band,.site-footer) .btn-ghost::after{opacity:.45}
+/* light mode: secondary buttons are solid glossy blue, built like the orange ones */
+html[data-theme="light"] .btn-ghost{text-shadow:0 1px 0 rgba(0,40,80,.3)}
+html[data-theme="light"] .btn-ghost::after{opacity:.9}
+html[data-theme="light"] .btn-ghost::before{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.38),rgba(255,255,255,0))}
+html[data-theme="light"] .btn-ghost:hover,html[data-theme="light"] .btn-ghost:focus-visible,html[data-theme="light"] .btn-ghost:active{transform:translateY(-2px)}

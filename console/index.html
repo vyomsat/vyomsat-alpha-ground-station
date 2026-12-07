@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VyomSat Alpha Ground Station Basic | Mission Console</title>
+
+  <!-- Search -->
+  <meta name="description" content="Browser-based mission console for VyomSat Alpha: live USB telemetry over Web Serial, one-key commands, parsed battery, power and GPS data, a satellite map and CSV logs.">
+  <meta name="keywords" content="VyomSat Alpha, Ground Station Basic, mission console, CubeSat ground station, CubeSat telemetry, Web Serial, USB telemetry, XBee, spacecraft commands, satellite GPS map, aerospace education">
+  <meta name="author" content="Ojas Jha, VyomSat Aerospace Limited">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="category" content="Space, Education, Ground Station">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="geo.region" content="AE">
+  <link rel="canonical" href="https://station.vyomsat.com/console/">
+  <link rel="alternate" hreflang="en" href="https://station.vyomsat.com/console/">
+  <link rel="alternate" hreflang="x-default" href="https://station.vyomsat.com/console/">
+  <link rel="help" href="../">
+  <link rel="sitemap" type="application/xml" href="../sitemap.xml">
+
+  <!-- Browser, app and favicon (tab colour is VyomSat ignition orange, as on vyomsat.com) -->
+  <meta name="theme-color" content="#FF6D00">
+  <meta name="color-scheme" content="dark">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="icon" href="../assets/img/favicon/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/favicon/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/favicon/apple-touch-icon.png">
+  <meta name="msapplication-TileColor" content="#FF6D00">
+  <meta name="msapplication-TileImage" content="../assets/img/favicon/mstile-150x150.png">
+  <meta name="application-name" content="VyomSat Ground Station Basic">
+  <meta name="apple-mobile-web-app-title" content="Station Basic">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VyomSat Ground Station Basic">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://station.vyomsat.com/console/">
+  <meta property="og:title" content="VyomSat Alpha Ground Station Basic | Mission Console">
+  <meta property="og:description" content="Connect, monitor and command VyomSat Alpha from the browser: live telemetry, one-key commands, a GPS map and CSV logs.">
+  <meta property="og:image" content="https://station.vyomsat.com/assets/img/og/console.jpg">
+  <meta property="og:image:secure_url" content="https://station.vyomsat.com/assets/img/og/console.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VyomSat Alpha Ground Station Basic console with live telemetry, decoded readings and a satellite map">
+  <meta property="og:updated_time" content="2026-12-07T00:00:00+04:00">
+  <meta property="og:see_also" content="https://github.com/vyomsat/vyomsat-alpha">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@vyomsat">
+  <meta name="twitter:creator" content="@ojasjha">
+  <meta name="twitter:title" content="VyomSat Alpha Ground Station Basic | Mission Console">
+  <meta name="twitter:description" content="Connect, monitor and command VyomSat Alpha from the browser: live telemetry, one-key commands, a GPS map and CSV logs.">
+  <meta name="twitter:image" content="https://station.vyomsat.com/assets/img/og/console.jpg">
+  <meta name="twitter:image:alt" content="VyomSat Alpha Ground Station Basic console with live telemetry, decoded readings and a satellite map">
+
+  <meta name="github:repo" content="https://github.com/vyomsat/vyomsat-alpha-ground-station">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.vyomsat.com/#organization","name":"VyomSat","legalName":"VyomSat Aerospace Limited","url":"https://www.vyomsat.com/","logo":{"@type":"ImageObject","url":"https://station.vyomsat.com/assets/img/logo/vyomsat-logo-192.png","width":192,"height":192},"sameAs":["https://github.com/vyomsat"]},{"@type":"Person","@id":"https://station.vyomsat.com/#author","name":"Ojas Jha","affiliation":{"@id":"https://www.vyomsat.com/#organization"}},{"@type":"WebSite","@id":"https://station.vyomsat.com/#website","url":"https://station.vyomsat.com/","name":"VyomSat Alpha Ground Station Basic","inLanguage":"en-GB","publisher":{"@id":"https://www.vyomsat.com/#organization"}},{"@type":"WebApplication","@id":"https://station.vyomsat.com/console/#app","name":"VyomSat Alpha Ground Station Basic","alternateName":"VyomSat Mission Console","url":"https://station.vyomsat.com/console/","description":"Browser-based mission console for VyomSat Alpha: live USB telemetry over Web Serial, one-key commands, parsed battery, power and GPS data, a satellite map and CSV logs.","applicationCategory":"EducationalApplication","applicationSubCategory":"Satellite ground station","operatingSystem":"Windows, macOS, Linux, ChromeOS, Android","browserRequirements":"Requires a Chromium-based browser with the Web Serial API.","featureList":["Live USB serial telemetry through the Web Serial API","Colour-coded terminal for received data, commands and acknowledgements","One-key Ops and Tests commands, with confirmation for caution commands","Parsed TEL cards for battery, power, GPS, satellites, position, altitude and mission cycle","Satellite map and approximate address for the latest position","CSV log download"],"softwareHelp":{"@id":"https://station.vyomsat.com/#article"},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.apache.org/licenses/LICENSE-2.0","inLanguage":"en-GB","image":{"@id":"https://station.vyomsat.com/console/#primaryimage"},"author":{"@id":"https://station.vyomsat.com/#author"},"publisher":{"@id":"https://www.vyomsat.com/#organization"},"isBasedOn":{"@id":"https://github.com/vyomsat/vyomsat-alpha-ground-station#code"}},{"@type":"SoftwareSourceCode","@id":"https://github.com/vyomsat/vyomsat-alpha-ground-station#code","name":"VyomSat Alpha Ground Station","codeRepository":"https://github.com/vyomsat/vyomsat-alpha-ground-station","programmingLanguage":["JavaScript","HTML","CSS"],"runtimePlatform":"Web browser with the Web Serial API","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@id":"https://station.vyomsat.com/#author"},"publisher":{"@id":"https://www.vyomsat.com/#organization"}},{"@type":"ImageObject","@id":"https://station.vyomsat.com/console/#primaryimage","url":"https://station.vyomsat.com/assets/img/og/console.jpg","contentUrl":"https://station.vyomsat.com/assets/img/og/console.jpg","width":1200,"height":630,"caption":"VyomSat Alpha Ground Station Basic console with live telemetry, decoded readings and a satellite map"},{"@type":"WebPage","@id":"https://station.vyomsat.com/console/#webpage","url":"https://station.vyomsat.com/console/","name":"VyomSat Alpha Ground Station Basic | Mission Console","description":"Browser-based mission console for VyomSat Alpha: live USB telemetry over Web Serial, one-key commands, parsed battery, power and GPS data, a satellite map and CSV logs.","inLanguage":"en-GB","isPartOf":{"@id":"https://station.vyomsat.com/#website"},"about":{"@id":"https://station.vyomsat.com/console/#app"},"mainEntity":{"@id":"https://station.vyomsat.com/console/#app"},"primaryImageOfPage":{"@id":"https://station.vyomsat.com/console/#primaryimage"},"breadcrumb":{"@id":"https://station.vyomsat.com/console/#breadcrumb"},"dateModified":"2026-12-07","author":{"@id":"https://station.vyomsat.com/#author"},"publisher":{"@id":"https://www.vyomsat.com/#organization"}},{"@type":"BreadcrumbList","@id":"https://station.vyomsat.com/console/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Ground Station Basic","item":"https://station.vyomsat.com/"},{"@type":"ListItem","position":2,"name":"Mission console","item":"https://station.vyomsat.com/console/"}]}]}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/console.min.css?v=bff0b8490c">
+</head>
+<body>
+  <!-- Reusable inline SVG symbols. Add new icons here and reference them with <use>. -->
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="icon-radio" viewBox="0 0 24 24">
+      <rect x="4" y="7" width="16" height="12" rx="2"></rect>
+      <path d="M8 7 15 2M8 11h8M8 15h5"></path>
+      <circle cx="17" cy="15" r="1"></circle>
+    </symbol>
+    <symbol id="icon-power" viewBox="0 0 24 24">
+      <path d="M12 3v9M7.1 6.4a8 8 0 1 0 9.8 0"></path>
+    </symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.86 2.86-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1.02 1.56V21H10v-.04A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.86-2.86.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.02H3V10h.04A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.86-2.86.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.56V3h4v.04A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.86 2.86-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.56 1H21v4h-.04A1.7 1.7 0 0 0 19.4 15Z"></path>
+    </symbol>
+    <symbol id="icon-location" viewBox="0 0 24 24">
+      <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+      <circle cx="12" cy="10" r="2.5"></circle>
+    </symbol>
+    <symbol id="icon-telemetry" viewBox="0 0 24 24">
+      <path d="M3 13h4l2-6 4 11 2-7 2 2h4"></path>
+    </symbol>
+    <symbol id="icon-battery" viewBox="0 0 24 24">
+      <rect x="3" y="7" width="17" height="10" rx="2"></rect>
+      <path d="M20 10h2v4h-2M7 10v4M10 10v4M13 10v4"></path>
+    </symbol>
+    <symbol id="icon-bolt" viewBox="0 0 24 24">
+      <path d="m13 2-8 12h7l-1 8 8-12h-7l1-8Z"></path>
+    </symbol>
+    <symbol id="icon-compass" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="m15 9-2 4-4 2 2-4 4-2Z"></path>
+    </symbol>
+    <symbol id="icon-satellite" viewBox="0 0 24 24">
+      <path d="m9 15 6-6M7 13l4 4-3 3-4-4 3-3ZM13 7l4 4 3-3-4-4-3 3ZM14 14l5 5M5 5l5 5M18 13a7 7 0 0 1-5 5M11 6a7 7 0 0 0-5 5"></path>
+    </symbol>
+    <symbol id="icon-latitude" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M3 12h18M5 7h14M5 17h14"></path>
+    </symbol>
+    <symbol id="icon-longitude" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18M3 12h18"></path>
+    </symbol>
+    <symbol id="icon-altitude" viewBox="0 0 24 24">
+      <path d="m3 19 6-9 4 5 2-3 6 7H3ZM18 3v7M15 6l3-3 3 3"></path>
+    </symbol>
+    <symbol id="icon-mission" viewBox="0 0 24 24">
+      <path d="M20 7h-5V2M4 17h5v5M19 12a7 7 0 0 0-12-5l-3 3M5 12a7 7 0 0 0 12 5l3-3"></path>
+    </symbol>
+    <symbol id="icon-terminal" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+      <path d="m7 9 3 3-3 3M13 16h4"></path>
+    </symbol>
+    <symbol id="icon-sample" viewBox="0 0 24 24">
+      <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"></path>
+      <circle cx="12" cy="12" r="3"></circle>
+    </symbol>
+    <symbol id="icon-clear" viewBox="0 0 24 24">
+      <path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"></path>
+    </symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24">
+      <path d="M12 3v12M7 10l5 5 5-5M4 20h16"></path>
+    </symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24">
+      <path d="m3 11 18-8-8 18-2-8-8-2ZM11 13l5-5"></path>
+    </symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24">
+      <path d="M4 7h4l2-3h4l2 3h4v12H4V7Z"></path>
+      <circle cx="12" cy="13" r="4"></circle>
+    </symbol>
+    <symbol id="icon-storage" viewBox="0 0 24 24">
+      <path d="M5 3h11l3 3v15H5V3ZM8 3v6h8V3M8 16h8"></path>
+    </symbol>
+    <symbol id="icon-calibrate" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8"></circle>
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path>
+    </symbol>
+    <symbol id="icon-test" viewBox="0 0 24 24">
+      <path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8"></path>
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16"></path>
+    </symbol>
+    <symbol id="icon-panels" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+      <path d="M15 4v16M6 8h6M6 12h6M6 16h6"></path>
+    </symbol>
+    <symbol id="icon-sky" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="2"></circle>
+      <path d="M3 12h3M18 12h3M12 3v3M12 18v3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"></path>
+      <path d="M4 19c3-3 5-4 8-4s5 1 8 4"></path>
+    </symbol>
+    <symbol id="icon-docs" viewBox="0 0 24 24">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"></path>
+      <path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M8 7h8M8 11h6"></path>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18"></path>
+    </symbol>
+  </svg>
+  <!-- Primary full-screen application shell: command rail, top bar, console, and mission dock. -->
+  <div id="dashboardShell" class="app-shell dashboard-shell">
+    <aside id="commandSidebar" class="command-sidebar" aria-label="Mission command menu">
+      <div class="sidebar-brand-lockup">
+        <div class="sidebar-brand-identity">
+          <img class="brand-mark" src="../assets/img/logo/vyomsat-logo-icon.png" alt="">
+          <div class="sidebar-brand-copy">
+            <h1 class="brand-title"><span class="vyom">VYOM</span><span class="sat">SAT</span> <span class="alpha">Alpha</span></h1>
+          </div>
+        </div>
+        <button id="sidebarToggleBtn" class="icon-button sidebar-toggle" type="button" aria-label="Collapse command menu" aria-expanded="true" title="Collapse menu">
+          <svg aria-hidden="true"><use href="#icon-menu"></use></svg>
+        </button>
+      </div>
+      <div id="sidebarCommandMount" class="sidebar-command-mount"></div>
+      <div class="sidebar-footer">
+        <span class="sidebar-footer-copy">&copy; 2026 VyomSat. All rights reserved.</span>
+        <span class="sidebar-footer-symbol" aria-hidden="true">&copy;</span>
+      </div>
+    </aside>
+
+    <header class="topbar">
+      <div class="workspace-title">
+        <button id="mobileSidebarBtn" class="icon-button mobile-sidebar-button" type="button" aria-label="Open command menu" aria-expanded="false" title="Command menu">
+          <svg aria-hidden="true"><use href="#icon-menu"></use></svg>
+        </button>
+        <img class="workspace-brand-mark" src="../assets/img/logo/vyomsat-logo-icon.png" alt="" aria-hidden="true">
+        <div class="workspace-heading-copy">
+          <span class="workspace-eyebrow">Mission Console</span>
+          <h2>Ground Station</h2>
+        </div>
+      </div>
+      <div class="topbar-controls" role="group" aria-label="Connection controls">
+        <div id="connectionPill" class="connection-pill" role="status" aria-live="polite" title="Disconnected">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="connectionText" class="connection-text-full">Disconnected</span>
+          <span id="connectionTextCompact" class="connection-text-compact" aria-hidden="true">Disconnected</span>
+        </div>
+        <button id="connectBtn" class="button button-connect vs-shine" type="button"><svg class="button-icon" aria-hidden="true"><use href="#icon-radio"></use></svg><span class="button-label">Connect</span></button>
+        <button id="disconnectBtn" class="button button-disconnect vs-shine" type="button" hidden disabled><svg class="button-icon" aria-hidden="true"><use href="#icon-power"></use></svg><span class="button-label">Disconnect</span></button>
+        <a id="docsLink" class="icon-button topbar-tile tone-power vs-shine" href="../" target="_blank" rel="noopener" aria-label="Open the documentation in a new tab" title="Documentation">
+          <svg aria-hidden="true"><use href="#icon-docs"></use></svg>
+        </a>
+        <button id="settingsBtn" class="icon-button topbar-tile tone-gps vs-shine" type="button" aria-label="Open settings" title="Settings">
+          <svg aria-hidden="true"><use href="#icon-settings"></use></svg>
+        </button>
+        <button id="dockToggleBtn" class="icon-button dock-toggle-button" type="button" aria-label="Open mission panels" aria-expanded="false" title="Mission panels">
+          <svg aria-hidden="true"><use href="#icon-panels"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="supportNotice" class="notice" role="alert"></div>
+
+    <main class="layout">
+      <div class="center-workspace">
+      <section class="card console-card" aria-labelledby="terminalTitle">
+        <div class="card-header">
+          <div class="card-heading">
+            <span class="card-icon card-icon-terminal" aria-hidden="true"><svg><use href="#icon-terminal"></use></svg></span>
+            <div>
+              <h2 id="terminalTitle" title="Telemetry &amp; Command">Telemetry &amp; Command</h2>
+              <p title="Live telemetry and command responses">Live telemetry and command responses</p>
+            </div>
+          </div>
+          <div class="terminal-toolbar">
+            <button id="sampleBtn" class="button button-secondary button-small toolbar-sample" type="button" title="Load sample data" disabled><svg class="button-icon" aria-hidden="true"><use href="#icon-sample"></use></svg>Sample data</button>
+            <button id="clearBtn" class="button button-secondary button-small toolbar-clear" type="button" title="Clear terminal" disabled><svg class="button-icon" aria-hidden="true"><use href="#icon-clear"></use></svg>Clear</button>
+            <button id="downloadBtn" class="button button-secondary button-small toolbar-download" type="button" title="Download terminal log" disabled><svg class="button-icon" aria-hidden="true"><use href="#icon-download"></use></svg>Download log</button>
+          </div>
+        </div>
+
+        <div id="terminal" class="terminal" role="log" aria-live="polite" aria-label="Telemetry terminal output">
+          <div id="terminalPlaceholder" class="terminal-placeholder">
+            <div>
+              <strong>No telemetry received yet</strong>
+              Select Connect, choose the ground station device, and then power on VyomSAT Alpha
+            </div>
+          </div>
+        </div>
+
+        <form id="commandForm" class="composer" autocomplete="off">
+          <input
+            id="commandInput"
+            class="command-input"
+            type="text"
+            maxlength="1"
+            inputmode="text"
+            aria-label="Single-character command"
+            placeholder="Enter one command character, for example a"
+            disabled>
+          <button id="sendBtn" class="button button-primary" type="submit" title="Send command" disabled><svg class="button-icon" aria-hidden="true"><use href="#icon-send"></use></svg><span class="button-label">Send</span></button>
+        </form>
+
+        <div class="quick-command-panel" aria-labelledby="quickCommandsLabel">
+          <div class="quick-command-tabs" role="tablist" aria-label="Quick command categories">
+            <button id="opsTab" class="quick-tab active" type="button" role="tab" aria-selected="true" aria-controls="opsCommands" data-command-tab="opsCommands"><svg class="button-icon" aria-hidden="true"><use href="#icon-mission"></use></svg>Ops Commands</button>
+            <button id="testsTab" class="quick-tab" type="button" role="tab" aria-selected="false" aria-controls="testCommands" data-command-tab="testCommands"><svg class="button-icon" aria-hidden="true"><use href="#icon-test"></use></svg>Test Commands</button>
+          </div>
+          <span id="quickCommandsLabel" hidden>Firmware quick commands</span>
+
+          <div id="opsCommands" class="command-tab-panel active" role="tabpanel" aria-labelledby="opsTab">
+            <div class="sidebar-group-heading">
+              <svg aria-hidden="true"><use href="#icon-mission"></use></svg>
+              <span>Ops Commands</span>
+              <button id="opsCommandSettingsBtn" class="icon-button command-settings-button" type="button" data-open-command-settings="ops" aria-label="Customise Ops commands" title="Customise Ops commands">
+                <svg aria-hidden="true"><use href="#icon-settings"></use></svg>
+              </button>
+            </div>
+            <div id="opsCommandList" class="sidebar-command-list"></div>
+          </div>
+
+          <div id="testCommands" class="command-tab-panel" role="tabpanel" aria-labelledby="testsTab" hidden>
+            <div class="sidebar-group-heading">
+              <svg aria-hidden="true"><use href="#icon-test"></use></svg>
+              <span>Test Commands</span>
+              <button id="testCommandSettingsBtn" class="icon-button command-settings-button" type="button" data-open-command-settings="tests" aria-label="Customise Test commands" title="Customise Test commands">
+                <svg aria-hidden="true"><use href="#icon-settings"></use></svg>
+              </button>
+            </div>
+            <div id="testCommandList" class="sidebar-command-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <div id="telemetryDock" class="telemetry-dock" role="group" aria-label="Latest telemetry"></div>
+      </div>
+
+      <aside id="rightDock" class="sidebar right-dock" aria-label="Mission visual panels">
+        <div class="dock-toolbar">
+          <span>Mission Panels</span>
+          <button id="dockCloseBtn" class="icon-button dock-close-button" type="button" aria-label="Close mission panels" title="Close panels">
+            <svg aria-hidden="true"><use href="#icon-close"></use></svg>
+          </button>
+        </div>
+        <section class="card location-card" aria-labelledby="locationTitle">
+          <div class="card-header">
+            <div class="card-heading">
+              <span class="card-icon card-icon-location" aria-hidden="true"><svg><use href="#icon-location"></use></svg></span>
+              <div>
+                <h2 id="locationTitle" title="Satellite Location">Satellite Location</h2>
+                <p id="mapRefreshSummary" title="Satellite map refresh settings">Satellite view • refreshes after 10 m movement</p>
+              </div>
+            </div>
+            <div class="card-header-actions">
+              <div id="mapStatus" class="connection-pill" title="Waiting for GPS fix">Waiting for GPS</div>
+              <button id="mapSettingsBtn" class="icon-button" type="button" aria-label="Open map settings" title="Map settings">
+                <svg aria-hidden="true"><use href="#icon-settings"></use></svg>
+              </button>
+            </div>
+          </div>
+          <div class="map-body">
+            <div class="map-frame-wrap">
+              <iframe
+                id="mapFrame"
+                class="map-frame"
+                title="Latest VyomSAT location on Google Maps"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+                hidden></iframe>
+              <div id="mapPlaceholder" class="map-placeholder">
+                <div>
+                  <svg aria-hidden="true"><use href="#icon-location"></use></svg>
+                  Waiting for valid LAT and LON fields in a TEL packet
+                </div>
+              </div>
+            </div>
+            <div class="map-meta">
+              <span id="mapCoordinates" class="map-coordinates" title="No GPS coordinates received">LAT -- &nbsp; LON --</span>
+              <a id="openMapLink" class="button button-secondary button-small map-link" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true"><svg class="button-icon" aria-hidden="true"><use href="#icon-location"></use></svg>Open in Google Maps</a>
+            </div>
+            <div class="map-address-panel">
+              <span class="map-address-icon" aria-hidden="true"><svg><use href="#icon-location"></use></svg></span>
+              <div class="map-address-copy">
+                <span class="map-address-label">Approximate address</span>
+                <span id="mapAddress" class="map-address" aria-live="polite" title="Waiting for GPS coordinates.">Waiting for GPS coordinates.</span>
+                <a class="map-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Address data © OpenStreetMap contributors</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card telemetry-card" aria-labelledby="telemetryTitle">
+          <div class="card-header">
+            <div class="card-heading">
+              <span class="card-icon card-icon-telemetry" aria-hidden="true"><svg><use href="#icon-telemetry"></use></svg></span>
+              <div>
+                <h2 id="telemetryTitle" title="Latest Parsed Telemetry">Latest Parsed Telemetry</h2>
+                <p title="Decoded values from the latest TEL packet">Decoded values from the latest TEL packet</p>
+              </div>
+            </div>
+            <div id="packetSummary" class="connection-pill" title="Total telemetry packets received">0 packets</div>
+          </div>
+          <div class="telemetry-grid">
+            <div class="metric">
+              <div class="metric-heading"><span class="metric-icon metric-icon-battery" aria-hidden="true"><svg><use href="#icon-battery"></use></svg></span><span class="metric-label">Battery</span></div>
+              <div id="metricBattery" class="metric-value">--</div>
+            </div>
+            <div class="metric">
+              <div class="metric-heading"><span class="metric-icon metric-icon-power" aria-hidden="true"><svg><use href="#icon-bolt"></use></svg></span><span class="metric-label">Power</span></div>
+              <div id="metricPower" class="metric-value">--</div>
+            </div>
+            <div class="metric">
+              <div class="metric-heading"><span class="metric-icon metric-icon-gps" aria-hidden="true"><svg><use href="#icon-compass"></use></svg></span><span class="metric-label">GPS</span></div>
+              <div id="metricGps" class="metric-value">--</div>
+            </div>
+            <div class="metric">
+              <div class="metric-heading"><span class="metric-icon metric-icon-satellites" aria-hidden="true"><svg><use href="#icon-satellite"></use></svg></span><span class="metric-label">Satellites</span></div>
+              <div id="metricSatellites" class="metric-value">--</div>
+            </div>
+            <div class="metric">
+              <div class="metric-heading"><span class="metric-icon metric-icon-latitude" aria-hidden="true"><svg><use href="#icon-latitude"></use></svg></span><span class="metric-label">Latitude</span></div>
+              <div id="metricLatitude" class="metric-value">--</div>
+            </div>
+            <div class="metric">
+              <div class="metric-heading"><span class="metric-icon metric-icon-longitude" aria-hidden="true"><svg><use href="#icon-longitude"></use></svg></span><span class="metric-label">Longitude</span></div>
+              <div id="metricLongitude" class="metric-value">--</div>
+            </div>
+            <div class="metric">
+              <div class="metric-heading"><span class="metric-icon metric-icon-altitude" aria-hidden="true"><svg><use href="#icon-altitude"></use></svg></span><span class="metric-label">Altitude</span></div>
+              <div id="metricAltitude" class="metric-value">--</div>
+            </div>
+            <div class="metric">
+              <div class="metric-heading"><span class="metric-icon metric-icon-mission" aria-hidden="true"><svg><use href="#icon-mission"></use></svg></span><span class="metric-label">Mission cycle</span></div>
+              <div id="metricCycle" class="metric-value">--</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card future-widget" aria-labelledby="skyMapTitle">
+          <div class="card-header">
+            <div class="card-heading">
+              <span class="card-icon" aria-hidden="true"><svg><use href="#icon-sky"></use></svg></span>
+              <div>
+                <h2 id="skyMapTitle" title="Sky Map">Sky Map</h2>
+                <p title="Reserved mission visualization panel">Reserved mission visualization panel</p>
+              </div>
+            </div>
+            <span class="future-badge">Future</span>
+          </div>
+          <div class="future-widget-body">
+            <div>
+              <svg aria-hidden="true"><use href="#icon-sky"></use></svg>
+              Celestial position and visibility data can be added here without changing the dashboard structure
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <button id="panelBackdrop" class="panel-backdrop" type="button" aria-label="Close open panel"></button>
+
+    <p class="footer-note">
+      Commands use one configured character plus the selected send newline (CR+LF by default), matching the VyomSAT Alpha firmware parser. Use this page in current Chrome over HTTPS or localhost. If opening the file directly does not expose Web Serial, run a local web server and open it from localhost.
+      <br>&copy; 2026 VyomSat Aerospace Limited. Build mission-ready teams. Prove spacecraft readiness. Assure every mission.
+    </p>
+  </div>
+
+  <!-- Connection, terminal, send, and browser-integration preferences. -->
+  <dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsDialogTitle">
+    <form id="settingsForm">
+      <div class="dialog-header">
+        <div class="dialog-heading">
+          <span class="dialog-header-icon dialog-icon-connection" aria-hidden="true"><svg><use href="#icon-radio"></use></svg></span>
+          <div class="dialog-heading-copy">
+            <h2 id="settingsDialogTitle" title="Connection Settings">Connection Settings</h2>
+            <p title="VyomSAT defaults are preloaded. Serial changes take effect after reconnecting.">VyomSAT defaults are preloaded. Serial changes take effect after reconnecting.</p>
+          </div>
+        </div>
+        <button id="settingsCloseBtn" class="icon-button dialog-close" type="button" aria-label="Close connection settings" title="Close connection settings"><svg aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </div>
+
+      <div class="settings-tabs" role="tablist" aria-label="Connection settings categories">
+        <button id="serialSettingsTab" class="settings-tab active" type="button" role="tab" aria-selected="true" aria-controls="serialSettings" data-settings-tab="serialSettings">Serial</button>
+        <button id="terminalSettingsTab" class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="terminalSettings" data-settings-tab="terminalSettings">Terminal</button>
+        <button id="sendSettingsTab" class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="sendSettings" data-settings-tab="sendSettings">Receive / Send</button>
+        <button id="miscSettingsTab" class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="miscSettings" data-settings-tab="miscSettings">Misc.</button>
+      </div>
+
+      <div class="settings-panel-wrap">
+        <section id="serialSettings" class="settings-panel active" role="tabpanel" aria-labelledby="serialSettingsTab">
+          <div class="settings-device-panel">
+            <div class="settings-device-heading"><svg aria-hidden="true"><use href="#icon-radio"></use></svg><span>Connected device and link path</span></div>
+            <div class="device-box">
+              <p id="deviceTitle" class="device-title">No USB serial device selected</p>
+              <p id="deviceDetail" class="device-detail">Connect the ground XBee S2C through the XBee Explorer USB adapter.</p>
+              <p id="controlLineStatus" class="device-detail" hidden></p>
+            </div>
+            <div class="link-path" role="group" aria-label="Ground station communication path">
+              <span class="link-node">Chrome</span>
+              <span class="link-arrow">&gt;</span>
+              <span class="link-node">USB</span>
+              <span class="link-arrow">&gt;</span>
+              <span class="link-node">XBee Explorer</span>
+              <span class="link-arrow">&gt;</span>
+              <span class="link-node">RF</span>
+              <span class="link-arrow">&gt;</span>
+              <span class="link-node">VyomSAT</span>
+            </div>
+          </div>
+          <div class="form-grid">
+            <label class="form-field">
+              <span>Baud rate</span>
+              <input id="settingBaudRate" type="number" min="300" max="3000000" step="1" value="9600" required>
+            </label>
+            <label class="form-field">
+              <span>Data bits</span>
+              <select id="settingDataBits"><option value="8">8</option><option value="7">7</option></select>
+            </label>
+            <label class="form-field">
+              <span>Parity</span>
+              <select id="settingParity"><option value="none">None</option><option value="even">Even</option><option value="odd">Odd</option></select>
+            </label>
+            <label class="form-field">
+              <span>Stop bits</span>
+              <select id="settingStopBits"><option value="1">1</option><option value="2">2</option></select>
+            </label>
+            <label class="form-field">
+              <span>Flow control</span>
+              <select id="settingFlowControl"><option value="none">None</option><option value="hardware">Hardware (RTS/CTS)</option></select>
+            </label>
+            <label class="form-field">
+              <span>Web Serial buffer</span>
+              <input id="settingSerialBuffer" type="number" min="255" max="16777216" step="1" value="65536" required>
+            </label>
+            <label class="form-field">
+              <span>BREAK duration (ms)</span>
+              <input id="settingBreakDuration" type="number" min="1" max="10000" step="1" value="100" required>
+            </label>
+          </div>
+          <div class="settings-checks">
+            <label class="settings-check"><input id="settingShowControlLines" type="checkbox"><span>Show control lines</span></label>
+          </div>
+          <div class="serial-tools">
+            <button id="sendBreakBtn" class="button button-secondary button-small" type="button" disabled>Send BREAK</button>
+            <button id="refreshSignalsBtn" class="button button-secondary button-small" type="button" disabled>Refresh control lines</button>
+            <span id="dialogControlStatus" class="control-status">Connect to read CTS / DCD / DSR / RI.</span>
+          </div>
+          <p class="settings-help">VyomSAT guide defaults: 9600 baud, 8 data bits, no parity, 1 stop bit, and no flow control</p>
+        </section>
+
+        <section id="terminalSettings" class="settings-panel" role="tabpanel" aria-labelledby="terminalSettingsTab" hidden>
+          <div class="form-grid">
+            <label class="form-field">
+              <span>Font size (px)</span>
+              <input id="settingFontSize" type="number" min="9" max="28" step="1" value="14" required>
+            </label>
+            <label class="form-field">
+              <span>Font style</span>
+              <select id="settingFontStyle"><option value="normal">Normal</option><option value="bold">Bold</option></select>
+            </label>
+            <label class="form-field">
+              <span>Charset</span>
+              <select id="settingCharset"><option value="utf-8">UTF-8</option><option value="windows-1252">Windows-1252</option><option value="iso-8859-1">ISO-8859-1</option></select>
+            </label>
+            <label class="form-field">
+              <span>Display mode</span>
+              <select id="settingDisplayMode"><option value="text">Text</option><option value="hex">Hex</option></select>
+            </label>
+            <label class="form-field">
+              <span>Timestamp format</span>
+              <select id="settingTimestampFormat"><option value="milliseconds">HH:mm:ss.SSS</option><option value="seconds">HH:mm:ss</option></select>
+            </label>
+            <label class="form-field">
+              <span>Terminal buffer</span>
+              <select id="settingMaxTerminalLines"><option value="0">Unlimited</option><option value="1000">1,000 lines</option><option value="2500">2,500 lines</option><option value="5000">5,000 lines</option><option value="10000">10,000 lines</option></select>
+            </label>
+          </div>
+          <div class="settings-checks">
+            <label class="settings-check"><input id="settingAutoScroll" type="checkbox" checked><span>Auto-scroll to end</span></label>
+            <label class="settings-check"><input id="settingConnectionMessages" type="checkbox" checked><span>Show connection messages</span></label>
+            <label class="settings-check"><input id="settingShowTimestamps" type="checkbox" checked><span>Show timestamps</span></label>
+          </div>
+        </section>
+
+        <section id="sendSettings" class="settings-panel" role="tabpanel" aria-labelledby="sendSettingsTab" hidden>
+          <div class="form-grid">
+            <label class="form-field">
+              <span>Receive newline</span>
+              <select id="settingReceiveNewline"><option value="auto">Auto</option><option value="crlf">CR+LF</option><option value="lf">LF</option><option value="cr">CR</option></select>
+            </label>
+            <label class="form-field">
+              <span>Send newline</span>
+              <select id="settingTransmitSuffix"><option value="crlf">CR+LF (VyomSAT default)</option><option value="same">Same as Receive</option><option value="lf">LF</option><option value="cr">CR</option><option value="none">None</option></select>
+            </label>
+            <label class="form-field">
+              <span>Edit mode</span>
+              <select id="settingEditMode"><option value="text">Text</option></select>
+            </label>
+            <label class="form-field">
+              <span>Line delay (ms)</span>
+              <input id="settingLineDelay" type="number" min="0" max="60000" step="1" value="0" required>
+            </label>
+            <label class="form-field">
+              <span>Character delay (ms)</span>
+              <input id="settingCharacterDelay" type="number" min="0" max="10000" step="1" value="0" required>
+            </label>
+          </div>
+          <div class="settings-checks">
+            <label class="settings-check"><input id="settingLocalEcho" type="checkbox" checked><span>Local echo</span></label>
+            <label class="settings-check"><input id="settingClearInput" type="checkbox"><span>Clear input on send</span></label>
+          </div>
+          <p class="settings-help">The current firmware dispatches a buffered command when CR or LF arrives, so CR+LF remains the safe VyomSAT default</p>
+        </section>
+
+        <section id="miscSettings" class="settings-panel" role="tabpanel" aria-labelledby="miscSettingsTab" hidden>
+          <div class="settings-checks">
+            <label class="settings-check"><input id="settingKeepScreenAwake" type="checkbox" checked><span>Keep screen on while connected</span></label>
+            <label class="settings-check"><input id="settingConnectionNotification" type="checkbox"><span>Show connection notification</span></label>
+          </div>
+          <p class="settings-help">Quick commands use the current VyomSAT firmware table by default and can be customised from the sidebar gear controls. Terminal logs can be saved with Download log.</p>
+        </section>
+      </div>
+
+      <div class="dialog-footer">
+        <button id="resetSettingsBtn" class="button button-secondary" type="button">Restore VyomSAT defaults</button>
+        <div class="dialog-footer-actions">
+          <button id="cancelSettingsBtn" class="button button-secondary" type="button">Cancel</button>
+          <button class="button button-primary" type="submit">Save settings</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Map presentation and refresh preferences. -->
+  <dialog id="mapSettingsDialog" class="settings-dialog map-settings-dialog" aria-labelledby="mapSettingsDialogTitle">
+    <form id="mapSettingsForm">
+      <div class="dialog-header">
+        <div class="dialog-heading">
+          <span class="dialog-header-icon dialog-icon-map" aria-hidden="true"><svg><use href="#icon-location"></use></svg></span>
+          <div class="dialog-heading-copy">
+            <h2 id="mapSettingsDialogTitle" title="Map Settings">Map Settings</h2>
+            <p title="Control when and how the latest satellite position is rendered.">Control when and how the latest satellite position is rendered</p>
+          </div>
+        </div>
+        <button id="mapSettingsCloseBtn" class="icon-button dialog-close" type="button" aria-label="Close map settings" title="Close map settings"><svg aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </div>
+
+      <div class="settings-panel-wrap">
+        <div class="form-grid map-settings-grid">
+          <label class="form-field range-field" for="settingMapMovementThreshold">
+            <span class="range-label">
+              <span>Movement threshold</span>
+              <output id="settingMapMovementThresholdValue" for="settingMapMovementThreshold">10 m</output>
+            </span>
+            <input id="settingMapMovementThreshold" type="range" min="1" max="100" step="1" value="10" aria-describedby="mapThresholdHelp">
+          </label>
+
+          <label class="form-field range-field" for="settingMapZoom">
+            <span class="range-label">
+              <span>Satellite map zoom</span>
+              <output id="settingMapZoomValue" for="settingMapZoom">15</output>
+            </span>
+            <input id="settingMapZoom" type="range" min="10" max="20" step="1" value="15" aria-describedby="mapZoomHelp">
+          </label>
+
+          <label class="form-field range-field" for="settingMapMinimumRefreshInterval">
+            <span class="range-label">
+              <span>Minimum refresh interval</span>
+              <output id="settingMapMinimumRefreshIntervalValue" for="settingMapMinimumRefreshInterval">6 s</output>
+            </span>
+            <input id="settingMapMinimumRefreshInterval" type="range" min="1" max="60" step="1" value="6" aria-describedby="mapRefreshIntervalHelp">
+          </label>
+        </div>
+        <p id="mapThresholdHelp" class="settings-help">Coordinates update with every valid telemetry packet. The satellite map and approximate address refresh only after movement reaches the selected threshold.</p>
+        <p id="mapZoomHelp" class="settings-help">Zoom changes apply immediately to an already displayed satellite location.</p>
+        <p id="mapRefreshIntervalHelp" class="settings-help">The minimum interval prevents repeated map reloads when telemetry arrives rapidly.</p>
+      </div>
+
+      <div class="dialog-footer">
+        <button id="resetMapSettingsBtn" class="button button-secondary" type="button">Restore map defaults</button>
+        <div class="dialog-footer-actions">
+          <button id="cancelMapSettingsBtn" class="button button-secondary" type="button">Cancel</button>
+          <button class="button button-primary" type="submit">Save map settings</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Editable Ops and Test command definitions stored in the browser. -->
+  <dialog id="commandSettingsDialog" class="settings-dialog command-settings-dialog" aria-labelledby="commandSettingsDialogTitle">
+    <form id="commandSettingsForm">
+      <div class="dialog-header">
+        <div class="dialog-heading">
+          <span class="dialog-header-icon dialog-icon-command" aria-hidden="true"><svg><use href="#icon-terminal"></use></svg></span>
+          <div class="dialog-heading-copy">
+            <h2 id="commandSettingsDialogTitle" title="Command Customisation">Command Customisation</h2>
+            <p title="Edit command labels and firmware trigger characters, or add mission-specific commands.">Edit command labels and firmware trigger characters, or add mission-specific commands</p>
+          </div>
+        </div>
+        <button id="commandSettingsCloseBtn" class="icon-button dialog-close" type="button" aria-label="Close command customisation" title="Close command customisation"><svg aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </div>
+
+      <div class="settings-tabs" role="tablist" aria-label="Command categories">
+        <button id="opsCommandEditorTab" class="settings-tab active" type="button" role="tab" aria-selected="true" aria-controls="opsCommandEditorPanel" data-command-settings-tab="opsCommandEditorPanel" data-command-category="ops">Ops Commands</button>
+        <button id="testCommandEditorTab" class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="testCommandEditorPanel" data-command-settings-tab="testCommandEditorPanel" data-command-category="tests">Test Commands</button>
+      </div>
+
+      <div class="settings-panel-wrap">
+        <section id="opsCommandEditorPanel" class="command-editor-panel active" role="tabpanel" aria-labelledby="opsCommandEditorTab">
+          <div class="command-editor-toolbar">
+            <span id="opsCommandEditorSummary" class="command-editor-summary">Ops commands</span>
+            <button class="button button-secondary button-small" type="button" data-add-command="ops">+ Add command</button>
+          </div>
+          <div id="opsCommandEditorList" class="command-editor-list"></div>
+        </section>
+
+        <section id="testCommandEditorPanel" class="command-editor-panel" role="tabpanel" aria-labelledby="testCommandEditorTab" hidden>
+          <div class="command-editor-toolbar">
+            <span id="testCommandEditorSummary" class="command-editor-summary">Test commands</span>
+            <button class="button button-secondary button-small" type="button" data-add-command="tests">+ Add command</button>
+          </div>
+          <div id="testCommandEditorList" class="command-editor-list"></div>
+        </section>
+
+        <p class="settings-help">Names and descriptions are interface labels. The trigger must be exactly one visible character and must be unique across both categories.</p>
+        <p id="commandSettingsNotice" class="settings-validation-message" role="alert" hidden></p>
+      </div>
+
+      <div class="dialog-footer">
+        <button id="resetCommandSettingsBtn" class="button button-secondary" type="button">Restore current tab defaults</button>
+        <div class="dialog-footer-actions">
+          <button id="cancelCommandSettingsBtn" class="button button-secondary" type="button">Cancel</button>
+          <button class="button button-primary" type="submit">Save commands</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="designerTooltip" class="designer-tooltip" role="tooltip" hidden></div>
+
+  <!-- Runtime. Architecture notes and conventions are at the top of assets/js/console.js. -->
+  <script src="../assets/js/console.js?v=72af18cbe6"></script>
+</body>
+</html>

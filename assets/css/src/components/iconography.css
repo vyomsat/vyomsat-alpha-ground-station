@@ -1,0 +1,11 @@
+/* Extract of vyomsat.com static/css/components/iconography.css (v69): only the rules the header, drawer and footer use. Keep in step with that file. */
+/* =========================================================
+   Iconography: custom stream icons and two-tone tiles
+   ========================================================= */
+.vi{width:1em;height:1em;display:inline-block;vertical-align:-.14em;flex:none;overflow:visible}
+/* Phosphor duotone: the fill layer takes the second brand colour */
+:is(.ic-tile,.mega-item .ic,.cv-h,.cv-facts,.cv-panel h3,.pf-tags,.dr-sub a,.route .start) .ph-duotone::before{color:var(--ic-2)}
+
+.mega-item .ic{width:44px;height:44px;border-radius:13px;font-size:1.4rem;
+  border:1px solid color-mix(in srgb,var(--c,var(--blue)) 45%,transparent)}
+.dr-sub a .vi{font-size:1.25rem;color:var(--c,var(--blue-ink))}

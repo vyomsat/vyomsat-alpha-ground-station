@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://station.vyomsat.com/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://station.vyomsat.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://station.vyomsat.com/"/>
+    <image:image><image:loc>https://station.vyomsat.com/assets/img/og/ground-station.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://station.vyomsat.com/console/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://station.vyomsat.com/console/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://station.vyomsat.com/console/"/>
+    <image:image><image:loc>https://station.vyomsat.com/assets/img/og/console.jpg</image:loc></image:image>
+  </url>
+</urlset>

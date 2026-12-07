@@ -1,0 +1,59 @@
+{
+ "_about": "Which stylesheets make up each bundle, in cascade order. The documentation page (index.html) loads vendor, vyomsat and page-docs; the console (console/index.html) loads console only. Each file goes in the cascade layer named by its folder; layers are listed lowest first. Build with npm run build:css. See ../README.md.",
+ "layers": [
+  "vendor",
+  "tokens",
+  "base",
+  "components",
+  "pages",
+  "overrides"
+ ],
+ "pages": [
+  "index.html",
+  "console/index.html"
+ ],
+ "bundles": {
+  "vendor": {
+   "files": [
+    "vendor/bootstrap-5.3.3.station.css",
+    "vendor/phosphor-regular-2.1.1.css",
+    "vendor/phosphor-duotone-2.1.1.css"
+   ]
+  },
+  "vyomsat": {
+   "files": [
+    "tokens/tokens.css",
+    "base/base.css",
+    "base/chrome.css",
+    "components/buttons.css",
+    "components/header-nav.css",
+    "components/footer.css",
+    "components/reveal-utilities.css",
+    "components/panels-glows.css",
+    "components/iconography.css",
+    "components/layout-rhythm.css",
+    "components/glass-shine.css",
+    "components/theme-light.css",
+    "components/scroller.css",
+    "components/modifiers.css",
+    "components/station-header.css",
+    "overrides/core.css"
+   ]
+  },
+  "page-docs": {
+   "files": [
+    "tokens/docs.css",
+    "pages/docs.css",
+    "overrides/docs.css"
+   ]
+  },
+  "console": {
+   "files": [
+    "tokens/console.css",
+    "components/vs-shine.css",
+    "pages/console.css",
+    "overrides/console.css"
+   ]
+  }
+ }
+}

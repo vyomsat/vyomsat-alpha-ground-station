@@ -1,0 +1,122 @@
+/* From vyomsat.com static/css/tokens/tokens.css (v69), copied by hand. Keep in step with that file. */
+/* =========================================================
+   VyomSat design tokens
+   Every site-wide custom property lives here, in six groups:
+     1. palette       raw colours, the same in both themes
+     2. dark theme    semantic tokens (the default)
+     3. light theme   semantic tokens
+     4. night panels  the hero, CTA band, footer and 3D viewports stay dark in light mode
+     5. type, shape, motion and layout
+     6. Bootstrap bridge
+   Components read the semantic tokens (--text, --surface, --line ...) and reach for the palette
+   only when a colour must stay the same in both themes (brand orange and blue, the dark windows).
+   Page bundles may define scoped tokens of their own (--t-*, --s-*, --c, --tint ...) but never
+   redefine the names in this file. See README.md.
+   ========================================================= */
+
+/* ---------- 1. palette ---------- */
+:root{
+  /* brand: ignition orange and telemetry blue, with their tints */
+  --orange:#FF6D00; --orange-2:#FF8A33; --orange-3:#FFB37A;
+  --blue:#00A3FF; --blue-2:#47BFFF; --blue-3:#9BDCFF;
+  /* the bridge tints of every brand gradient: blue to orange through sky and peach, never through grey */
+  --sky:#3CB9FF; --peach:#FF9A4D;
+  --signal:#2BD9A0; --violet:#9C8CFF;
+  /* older names, kept for the ported tutorial pages */
+  --vs-ignition-orange:var(--orange); --vs-telemetry-blue:var(--blue);
+
+  /* night neutrals: the dark theme, and every window that stays dark in light mode */
+  --night-bg:#0B0D11; --night-bg-2:#10141A; --night-bg-3:#13181F;
+  --night-surface:#161B22; --night-surface-2:#1C222B; --night-surface-3:#232A34;
+  --night-line:#30363D;
+  --night-text:#E2E7ED; --night-text-2:#BDC6D0; --night-muted:#93A0AE; --night-faint:#5E6B79;
+  --night-blue-ink:#4DC1FF; --night-signal-ink:#3BE3AD;
+}
+
+/* ---------- 2. dark theme (default) ---------- */
+:root,
+html[data-theme="dark"]{
+  --bg:var(--night-bg); --bg-2:var(--night-bg-2); --bg-3:var(--night-bg-3);
+  --surface:var(--night-surface); --surface-2:var(--night-surface-2); --surface-3:var(--night-surface-3);
+  --glass:var(--night-surface); --glass-2:rgba(255,255,255,.045);
+  --card-line:var(--night-line); --card-tint:6%; --card-edge:16%;
+  --bar:linear-gradient(90deg,var(--blue) 0%,var(--sky) 30%,var(--peach) 70%,var(--orange) 100%);
+  --fill-grad:linear-gradient(135deg,var(--blue) 0%,var(--sky) 30%,var(--peach) 70%,var(--orange) 100%);
+  --line:rgba(205,222,240,.11); --line-2:rgba(205,222,240,.19); --line-3:rgba(205,222,240,.30);
+  --panel-bg:linear-gradient(165deg,#1A2430 0%,#131B25 46%,#0E151E 100%);
+  --panel-line:rgba(160,198,235,.17); --panel-glow:20%;
+  --panel-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(0,0,0,.45),0 0 22px rgba(0,163,255,.08),0 22px 44px -24px rgba(0,0,0,.9);
+  --sg-1:rgba(0,163,255,.16); --sg-2:rgba(255,109,0,.12); --sg-3:rgba(255,109,0,.14); --sg-4:rgba(0,163,255,.11);
+  --sg-line-1:rgba(0,163,255,.45); --sg-line-2:rgba(255,109,0,.32);
+  --hero-g1:rgba(0,163,255,.30); --hero-g2:rgba(255,109,0,.26);
+  /* text softened slightly (Dec 2026): a touch of grey so white on near-black is easier on the eyes; still well above AAA */
+  --text:var(--night-text); --text-2:var(--night-text-2); --muted:var(--night-muted); --faint:var(--night-faint);
+  --orange-ink:var(--orange-2); --blue-ink:var(--night-blue-ink); --signal-ink:var(--night-signal-ink);
+  --on-orange:#FFFFFF;
+  --grad:linear-gradient(96deg,var(--sky) 0%,#7FB1FF 34%,var(--peach) 70%,var(--orange) 100%);
+  --grad-line:linear-gradient(90deg,var(--blue) 0%,var(--sky) 30%,var(--peach) 70%,var(--orange) 100%);
+  --glow-b:rgba(0,163,255,.22); --glow-o:rgba(255,109,0,.22);
+  --shadow:0 30px 80px -30px rgba(0,0,0,.85);
+  --shadow-sm:0 12px 32px -16px rgba(0,0,0,.7);
+  --hud:rgba(77,193,255,.55);
+  --star:1;
+  color-scheme:dark;
+}
+
+/* ---------- 3. light theme: clean paper and white bands ---------- */
+html[data-theme="light"]{
+  --bg:#F5F6F8; --bg-2:#FFFFFF; --bg-3:#ECEFF3;
+  --surface:#FFFFFF; --surface-2:#F7F8FA; --surface-3:#EEF1F5;
+  --glass:#FFFFFF; --glass-2:rgba(8,22,40,.03);
+  --card-line:#E2E7EE; --card-tint:5%; --card-edge:24%;
+  --panel-bg:linear-gradient(165deg,#FFFFFF 0%,#FBFCFE 55%,#F3F6FA 100%);
+  --panel-line:rgba(12,28,48,.13); --panel-glow:9%;
+  --panel-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(16,32,56,.06),0 16px 36px -20px rgba(16,32,56,.30);
+  --sg-1:rgba(0,150,240,.09); --sg-2:rgba(255,120,20,.10); --sg-3:rgba(255,120,20,.11); --sg-4:rgba(0,150,240,.08);
+  --sg-line-1:rgba(0,120,200,.30); --sg-line-2:rgba(214,85,0,.24);
+  --hero-g1:rgba(0,150,240,.26); --hero-g2:rgba(255,120,30,.20);
+  --line:rgba(10,50,100,.11); --line-2:rgba(10,50,100,.18); --line-3:rgba(10,50,100,.30);
+  --text:#0A1628; --text-2:#26374D; --muted:#4F6078; --faint:#8494A8;
+  --orange-ink:#B34700; --blue-ink:#00669F; --signal-ink:#0B7A57;
+  --grad:linear-gradient(96deg,#0072C2 0%,#3B5BD6 40%,#D45500 78%,#B84800 100%);
+  --glow-b:rgba(0,163,255,.16); --glow-o:rgba(255,109,0,.14);
+  --shadow:0 30px 70px -34px rgba(16,32,56,.35);
+  --shadow-sm:0 14px 30px -18px rgba(16,32,56,.28);
+  --hud:rgba(0,102,159,.45);
+  --star:0;
+  color-scheme:light;
+}
+
+/* ---------- 4. night panels: dark windows inside the light page (hero, CTA band, footer, 3D viewports) ---------- */
+html[data-theme="light"] :is(.hero,.cta-band,.site-footer,.viz){
+  --bg:var(--night-bg); --bg-2:var(--night-bg-2); --bg-3:var(--night-bg-3);
+  --surface:var(--night-surface); --surface-2:var(--night-surface-2); --glass:var(--night-surface); --glass-2:rgba(255,255,255,.05);
+  --line:rgba(205,222,240,.12); --line-2:rgba(205,222,240,.20); --line-3:rgba(205,222,240,.32);
+  --text:var(--night-text); --text-2:var(--night-text-2); --muted:#9AA7B5; --faint:var(--night-faint);
+  --orange-ink:var(--orange-2); --blue-ink:var(--night-blue-ink); --signal-ink:var(--night-signal-ink);
+  --grad:linear-gradient(96deg,var(--sky) 0%,#7FB1FF 34%,var(--peach) 70%,var(--orange) 100%); --card-line:var(--night-line); --hud:rgba(110,200,255,.6);
+}
+
+/* ---------- 5. type, shape, motion and layout ---------- */
+:root{
+  --f-display:"Orbitron",system-ui,sans-serif;
+  --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  /* type scale: one size per role, clearly separated steps.
+     lead 22 · body 17 · card 15 · caption 13.4 (Instrument Sans); h3-lg 22 · h3 18 · h3-sm 16 (Orbitron); labels 12.2 / 11.2 (mono) */
+  --fs-lead:clamp(1.22rem,1.6vw,1.375rem); --fs-body:1.0625rem; --fs-card:.9375rem; --fs-cap:.84rem;
+  --fs-h2:clamp(1.7rem,3vw,2.6rem); --fs-h2-sm:1.75rem; --fs-h3-lg:1.375rem; --fs-h3:1.125rem; --fs-h3-sm:1rem;
+  --fs-kicker:.76rem; --fs-label:.7rem; --fs-code:.8rem;
+  --r-sm:8px; --r-md:14px; --r-lg:22px; --r-xl:30px;
+  --header-h:78px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  /* second colour of the two-tone icons; icon tiles set their own */
+  --ic-2:var(--orange);
+  --bs-body-font-family:var(--f-body);
+}
+@media (max-width:1199.98px){
+  :root{--header-h:70px}
+}
+
+/* ---------- 6. Bootstrap bridge ---------- */
+html[data-theme]{--bs-body-bg:var(--bg);--bs-body-color:var(--text);--bs-border-color:var(--line);--bs-emphasis-color:var(--text);--bs-secondary-color:var(--muted);--bs-tertiary-bg:var(--surface-2);--bs-link-color:var(--blue-ink);--bs-link-hover-color:var(--orange-ink)}

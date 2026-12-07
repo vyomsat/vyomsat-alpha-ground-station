@@ -1,0 +1,15 @@
+/* =========================================================
+   Ground Station Basic console: overrides
+   Former !important declarations, as normal declarations in the last layer, so they still beat every
+   other console rule. The two terminal font sizes keep !important: on small screens they must beat the
+   size the reader picks in settings, which the console script writes inline. Do not add new entries.
+   ========================================================= */
+
+.command-sidebar .command-tab-panel, .command-sidebar .command-tab-panel[hidden] { display: flex; }
+@media (max-width: 760px) {
+  .dashboard-shell .workspace-heading-copy, .dashboard-shell .workspace-brand-mark { display: none; }
+  .console-card .terminal { font-size: 10px !important; }
+}
+@media (max-width: 560px) {
+  .console-card .terminal { font-size: 9.5px !important; }
+}

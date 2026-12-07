@@ -1,0 +1,74 @@
+/* Extract of vyomsat.com static/css/overrides/core.css (v69): the rules the header, drawer and footer use, and every button rule. Keep in step with that file. */
+/*  ---------- components/header-nav ----------  */
+.navbar-nav .nav-link{padding:.55rem .85rem}
+.dropdown-menu.mega{margin-top:.6rem}
+
+/*  ---------- components/iconography ----------  */
+.ph-duotone::before{opacity:.32}
+:is(.ic-tile,.mega-item .ic,.cv-h,.cv-facts,.cv-panel h3,.pf-tags,.dr-sub a,.route .start) .ph-duotone::before{opacity:.6}
+/*  ---------- components/glass-shine ----------  */
+.btn-ignite{color:#fff;border:1px solid rgba(255,206,160,.6);
+  background:
+    radial-gradient(70% 55% at 50% -8%,rgba(255,255,255,.55),rgba(255,255,255,.12) 42%,rgba(255,255,255,0) 70%),
+    radial-gradient(60% 80% at 50% 115%,rgba(255,196,120,.85),rgba(255,196,120,0) 65%),
+    linear-gradient(180deg,#FF9433 0%,var(--orange) 42%,#E35A00 64%,#F46A00 86%,#FF8A2E 100%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -3px 8px rgba(140,45,0,.38),inset 0 0 0 1px rgba(160,60,0,.22),
+    0 0 0 1px rgba(150,55,0,.35),0 10px 22px -10px rgba(255,109,0,.8),0 0 26px -2px rgba(255,130,30,.45),0 0 60px -10px rgba(255,109,0,.35)}
+.btn-ignite:hover,.btn-ignite:focus-visible,.btn-ignite:active{
+  background:
+    radial-gradient(70% 55% at 50% -8%,rgba(255,255,255,.7),rgba(255,255,255,.18) 42%,rgba(255,255,255,0) 70%),
+    radial-gradient(70% 90% at 50% 115%,rgba(255,210,140,.95),rgba(255,210,140,0) 65%),
+    linear-gradient(180deg,#FFA04A 0%,#FF7A14 42%,#EE6400 64%,#FF7A14 86%,#FF9640 100%);
+  box-shadow:inset 0 1px 1px #fff,inset 0 -3px 8px rgba(140,45,0,.35),0 0 0 1px rgba(150,55,0,.35),
+    0 14px 28px -10px rgba(255,109,0,.85),0 0 34px 0 rgba(255,140,40,.6),0 0 80px -6px rgba(255,109,0,.45)}
+html[data-theme="light"] .btn-ignite{box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -3px 8px rgba(140,45,0,.35),0 0 0 1px rgba(170,65,0,.35),
+  0 10px 22px -10px rgba(220,90,0,.7),0 0 22px -4px rgba(255,130,30,.45)}
+.btn-ghost{color:#8FD6FF;border:1px solid rgba(0,163,255,.55);
+  background:
+    radial-gradient(80% 60% at 50% -10%,rgba(255,255,255,.20),rgba(255,255,255,0) 70%),
+    linear-gradient(160deg,rgba(0,163,255,.16),rgba(0,163,255,.05) 45%,rgba(0,163,255,.10));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.25),0 0 22px -6px rgba(0,163,255,.45),0 10px 24px -14px rgba(0,0,0,.6)}
+.btn-ghost:hover,.btn-ghost:focus-visible,.btn-ghost:active{color:#fff;border-color:rgba(90,200,255,.85);
+  background:
+    radial-gradient(80% 60% at 50% -10%,rgba(255,255,255,.28),rgba(255,255,255,0) 70%),
+    linear-gradient(160deg,rgba(0,163,255,.32),rgba(0,163,255,.12) 45%,rgba(0,163,255,.22));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 30px -4px rgba(0,163,255,.6),0 12px 26px -14px rgba(0,0,0,.6)}
+html[data-theme="light"] .btn-ghost:hover,html[data-theme="light"] .btn-ghost:focus-visible{color:#fff;border-color:rgba(0,120,200,.7);
+  background:
+    radial-gradient(70% 55% at 50% -8%,rgba(255,255,255,.55),rgba(255,255,255,.1) 42%,rgba(255,255,255,0) 70%),
+    linear-gradient(180deg,#33B5FF 0%,#0093E8 45%,#007BC6 70%,#1AA2F2 100%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -3px 8px rgba(0,50,100,.3),0 12px 24px -12px rgba(0,120,210,.7),0 0 24px -4px rgba(0,163,255,.45)}
+html[data-theme="light"] :is(.cta-band,.site-footer,.viz) .btn-ghost{color:#8FD6FF;border-color:rgba(0,163,255,.55);
+  background:radial-gradient(80% 60% at 50% -10%,rgba(255,255,255,.20),rgba(255,255,255,0) 70%),linear-gradient(160deg,rgba(0,163,255,.16),rgba(0,163,255,.05) 45%,rgba(0,163,255,.10));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.25),0 0 22px -6px rgba(0,163,255,.45)}
+html[data-theme="light"] :is(.cta-band,.site-footer,.viz) .btn-ghost:hover{color:#fff;
+  background:radial-gradient(80% 60% at 50% -10%,rgba(255,255,255,.28),rgba(255,255,255,0) 70%),linear-gradient(160deg,rgba(0,163,255,.32),rgba(0,163,255,.12) 45%,rgba(0,163,255,.22))}
+/*  ---------- components/theme-light-hero ----------  */
+html[data-theme="light"] .hero .btn-ghost{color:#8FD6FF;border-color:rgba(0,163,255,.55);
+  background:radial-gradient(80% 60% at 50% -10%,rgba(255,255,255,.20),rgba(255,255,255,0) 70%),linear-gradient(160deg,rgba(0,163,255,.16),rgba(0,163,255,.05) 45%,rgba(0,163,255,.10));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.25),0 0 22px -6px rgba(0,163,255,.45)}
+html[data-theme="light"] .hero .btn-ghost:hover,html[data-theme="light"] .hero .btn-ghost:focus-visible{color:#fff;
+  background:radial-gradient(80% 60% at 50% -10%,rgba(255,255,255,.28),rgba(255,255,255,0) 70%),linear-gradient(160deg,rgba(0,163,255,.32),rgba(0,163,255,.12) 45%,rgba(0,163,255,.22));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 30px -4px rgba(0,163,255,.6)}
+/*  ---------- components/finishing ----------  */
+.ft-word{color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:none;
+  background:linear-gradient(180deg,rgba(205,222,240,.10),rgba(205,222,240,0) 75%);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-stroke:1px rgba(205,222,240,.24)}
+.ft-word span{color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:none;
+  background:linear-gradient(180deg,rgba(255,138,51,.12),rgba(255,138,51,0) 75%);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-stroke:1px rgba(255,138,51,.34)}
+.ft-word::before,.ft-word::after,.ft-word span::before,.ft-word span::after{display:none}
+html[data-theme="light"] .btn-ghost{color:#fff;border:1px solid rgba(170,220,255,.7);
+  background:
+    radial-gradient(70% 55% at 50% -8%,rgba(255,255,255,.5),rgba(255,255,255,.1) 42%,rgba(255,255,255,0) 70%),
+    radial-gradient(60% 80% at 50% 115%,rgba(120,205,255,.8),rgba(120,205,255,0) 65%),
+    linear-gradient(180deg,#2BAEF7 0%,#0090E6 42%,#0078C8 64%,#0088DA 86%,#26A6F2 100%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -3px 8px rgba(0,50,100,.32),inset 0 0 0 1px rgba(0,70,130,.2),
+    0 0 0 1px rgba(0,90,160,.3),0 10px 22px -10px rgba(0,120,210,.7),0 0 22px -4px rgba(0,163,255,.4)}
+html[data-theme="light"] .btn-ghost:hover,html[data-theme="light"] .btn-ghost:focus-visible,html[data-theme="light"] .btn-ghost:active{color:#fff;border-color:rgba(190,230,255,.85);
+  background:
+    radial-gradient(70% 55% at 50% -8%,rgba(255,255,255,.65),rgba(255,255,255,.16) 42%,rgba(255,255,255,0) 70%),
+    radial-gradient(70% 90% at 50% 115%,rgba(150,220,255,.95),rgba(150,220,255,0) 65%),
+    linear-gradient(180deg,#45BBFF 0%,#14A0F5 42%,#0088DA 64%,#1499EC 86%,#40B5FF 100%);
+  box-shadow:inset 0 1px 1px #fff,inset 0 -3px 8px rgba(0,50,100,.28),0 0 0 1px rgba(0,90,160,.3),
+    0 14px 28px -10px rgba(0,120,210,.8),0 0 34px 0 rgba(0,163,255,.5),0 0 80px -6px rgba(0,163,255,.35)}

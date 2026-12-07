@@ -1,0 +1,19 @@
+/* =========================================================
+   Element defaults of vyomsat.com, inside the header, drawer and footer
+   From vyomsat.com static/css/base/base.css (v69). Scoped with :where(), so they weigh the same
+   as on vyomsat.com and the header, drawer and footer render exactly as they do there, while the
+   documentation keeps the page defaults in base.css.
+   ========================================================= */
+
+:where(.site-header,.drawer,.drawer-scrim,.site-footer){font-family:var(--f-body);font-size:1.0625rem;line-height:1.7;color:var(--text);-webkit-font-smoothing:antialiased}
+:where(.site-header,.drawer,.drawer-scrim,.site-footer) ::selection{background:var(--blue);color:#02060B}
+:where(.site-header,.drawer,.drawer-scrim,.site-footer) img,:where(.site-header,.drawer,.drawer-scrim,.site-footer) svg,:where(.site-header,.drawer,.drawer-scrim,.site-footer) canvas{max-width:100%}
+:where(.site-header,.drawer,.drawer-scrim,.site-footer) a{color:var(--blue-ink);text-decoration:none;transition:color .2s}
+:where(.site-header,.drawer,.drawer-scrim,.site-footer) a:hover{color:var(--orange-ink)}
+:where(.site-header,.drawer,.drawer-scrim,.site-footer) p{margin-bottom:1.1rem}
+:where(.site-header,.drawer,.drawer-scrim,.site-footer) strong,:where(.site-header,.drawer,.drawer-scrim,.site-footer) b{color:var(--text);font-weight:600}
+:where(.site-header,.drawer,.drawer-scrim,.site-footer) h1,:where(.site-header,.drawer,.drawer-scrim,.site-footer) h2,:where(.site-header,.drawer,.drawer-scrim,.site-footer) h3,:where(.site-header,.drawer,.drawer-scrim,.site-footer) h4{font-family:var(--f-display);color:var(--text);letter-spacing:.005em}
+:where(.site-header,.drawer,.drawer-scrim,.site-footer) :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+:where(.site-header,.drawer,.drawer-scrim,.site-footer) .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.06em}
+/* the page's link underline settings (base.css) stop here */
+:where(.site-header,.drawer,.drawer-scrim,.site-footer) a{text-underline-offset:auto;text-decoration-thickness:auto}

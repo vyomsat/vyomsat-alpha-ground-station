@@ -1,0 +1,3 @@
+/* Extract of vyomsat.com static/css/components/reveal-utilities.css (v69): only the rules the header, drawer and footer use. Keep in step with that file. */
+/* small screens: long button labels wrap (header, drawer and footer only; the documentation buttons keep one line) */
+@media (max-width:575.98px){:where(.site-header,.drawer,.drawer-scrim,.site-footer) .btn{white-space:normal;text-align:left;line-height:1.3}}
