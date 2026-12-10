@@ -2988,3 +2988,78 @@ body {
 .sidebar-brand-copy .brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.14em; }
 .brand-title .vyom { color: #E2E7ED; font-weight: 800; }
 .brand-title .sat { font-weight: 800; }
+
+/* =========================================================
+   Stat tiles (Dec 2026)
+   The stat card look from vyomsat.com, scaled down for the dense console: a colour wash from the
+   top-left corner, a tinted border and a soft glow, all in the tile's own colour; on hover the tile
+   lifts a little and the glow grows. Each tile takes the colour of what it measures, matching its
+   icon where it has one. Classes that one edition does not use are simply unused there.
+   ========================================================= */
+.metric,
+.power-stat,
+.gps-metric,
+.health-component,
+.health-summary-row {
+  --tint: 0, 163, 255;
+  border-color: rgba(var(--tint), 0.26);
+  background: radial-gradient(120% 90% at 0% 0%, rgba(var(--tint), 0.2), transparent 70%),
+    linear-gradient(160deg, rgba(var(--tint), 0.1), rgba(var(--tint), 0.025)), var(--surface-gradient);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025), 0 0 10px rgba(var(--tint), 0.08);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.metric:hover,
+.power-stat:hover,
+.gps-metric:hover,
+.health-component:hover,
+.health-summary-row:hover {
+  transform: translateY(-2px);
+  border-color: rgba(var(--tint), 0.55);
+  background: radial-gradient(120% 90% at 0% 0%, rgba(var(--tint), 0.26), transparent 70%),
+    linear-gradient(160deg, rgba(var(--tint), 0.13), rgba(var(--tint), 0.035)), var(--surface-gradient);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 0 16px rgba(var(--tint), 0.28), 0 0 32px rgba(var(--tint), 0.1);
+}
+
+/* Basic: latest parsed telemetry, by icon */
+.metric:has(.metric-icon-battery) { --tint: 69, 205, 111; }
+.metric:has(.metric-icon-power) { --tint: 255, 209, 102; }
+.metric:has(.metric-icon-gps) { --tint: 86, 168, 255; }
+.metric:has(.metric-icon-satellites) { --tint: 154, 123, 255; }
+.metric:has(.metric-icon-latitude) { --tint: 255, 123, 114; }
+.metric:has(.metric-icon-longitude) { --tint: 245, 139, 216; }
+.metric:has(.metric-icon-altitude) { --tint: 85, 223, 209; }
+.metric:has(.metric-icon-mission) { --tint: 255, 121, 0; }
+
+/* Advanced: power monitor. The low reading in red, the high in green, the average in gold, the count in blue */
+.power-stat:has(#powerMinimum) { --tint: 255, 77, 109; }
+.power-stat:has(#powerMaximum) { --tint: 69, 205, 111; }
+.power-stat:has(#powerAverage) { --tint: 255, 209, 102; }
+.power-stat:has(#powerSampleCount) { --tint: 86, 168, 255; }
+
+/* Advanced: system health. Uptime in green; the components take the colour of their headings */
+.health-summary-row { --tint: 69, 205, 111; }
+.health-component:nth-child(1) { --tint: 115, 199, 255; }
+.health-component:nth-child(2) { --tint: 169, 149, 255; }
+.health-component:nth-child(3) { --tint: 101, 215, 190; }
+.health-component:nth-child(4) { --tint: 240, 185, 92; }
+
+/* Advanced: GPS metrics, in panel order. The fix (type, quality, age) in green, satellites in violet as on
+   the Basic console, motion (speed, course) in blue, altitude in teal, dilution of precision in gold */
+.gps-metric:nth-child(1),
+.gps-metric:nth-child(2),
+.gps-metric:nth-child(4) { --tint: 69, 205, 111; }
+.gps-metric:nth-child(3) { --tint: 154, 123, 255; }
+.gps-metric:nth-child(5),
+.gps-metric:nth-child(6) { --tint: 86, 168, 255; }
+.gps-metric:nth-child(7) { --tint: 85, 223, 209; }
+.gps-metric:nth-child(8),
+.gps-metric:nth-child(9) { --tint: 255, 209, 102; }
+
+@media (prefers-reduced-motion: reduce) {
+  .metric:hover,
+  .power-stat:hover,
+  .gps-metric:hover,
+  .health-component:hover,
+  .health-summary-row:hover { transform: none; }
+}
