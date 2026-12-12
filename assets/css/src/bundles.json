@@ -37,7 +37,8 @@
     "components/scroller.css",
     "components/modifiers.css",
     "components/station-header.css",
-    "overrides/core.css"
+    "overrides/core.css",
+    "overrides/mobile.css"
    ]
   },
   "page-docs": {

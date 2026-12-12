@@ -63,26 +63,26 @@ html[data-theme="dark"]{
   color-scheme:dark;
 }
 
-/* ---------- 3. light theme: clean paper and white bands ---------- */
+/* ---------- 3. light theme: the web kit approach, a pale blue-grey page with white cards on soft shadows (migrated Dec 2026) ---------- */
 html[data-theme="light"]{
-  --bg:#F5F6F8; --bg-2:#FFFFFF; --bg-3:#ECEFF3;
-  --surface:#FFFFFF; --surface-2:#F7F8FA; --surface-3:#EEF1F5;
-  --glass:#FFFFFF; --glass-2:rgba(8,22,40,.03);
-  --card-line:#E2E7EE; --card-tint:5%; --card-edge:24%;
-  --panel-bg:linear-gradient(165deg,#FFFFFF 0%,#FBFCFE 55%,#F3F6FA 100%);
-  --panel-line:rgba(12,28,48,.13); --panel-glow:9%;
-  --panel-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(16,32,56,.06),0 16px 36px -20px rgba(16,32,56,.30);
+  --bg:#F2F5FA; --bg-2:#FFFFFF; --bg-3:#EAEFF6;
+  --surface:#FFFFFF; --surface-2:#F7F9FC; --surface-3:#EDF1F6;
+  --glass:#FFFFFF; --glass-2:rgba(8,40,80,.035);
+  --card-line:#E2E8F0; --card-tint:6%; --card-edge:22%;
+  --panel-bg:#FFFFFF;
+  --panel-line:rgba(8,40,80,.07); --panel-glow:10%;
+  --panel-shadow:0 1px 2px rgba(8,40,80,.05),0 8px 24px rgba(8,40,80,.07);
   --sg-1:rgba(0,150,240,.09); --sg-2:rgba(255,120,20,.10); --sg-3:rgba(255,120,20,.11); --sg-4:rgba(0,150,240,.08);
   --sg-line-1:rgba(0,120,200,.30); --sg-line-2:rgba(214,85,0,.24);
   --hero-g1:rgba(0,150,240,.26); --hero-g2:rgba(255,120,30,.20);
-  --line:rgba(10,50,100,.11); --line-2:rgba(10,50,100,.18); --line-3:rgba(10,50,100,.30);
-  --text:#0A1628; --text-2:#26374D; --muted:#4F6078; --faint:#8494A8;
-  --orange-ink:#B34700; --blue-ink:#00669F; --signal-ink:#0B7A57;
+  --line:rgba(8,40,80,.09); --line-2:rgba(8,40,80,.15); --line-3:rgba(8,40,80,.26);
+  --text:#334050; --text-2:#4F5C6E; --muted:#5E6B79; --faint:#8592A1;
+  --orange-ink:#B34700; --blue-ink:#005E9E; --signal-ink:#0B7A57;
   --grad:linear-gradient(96deg,#0072C2 0%,#3B5BD6 40%,#D45500 78%,#B84800 100%);
-  --glow-b:rgba(0,163,255,.16); --glow-o:rgba(255,109,0,.14);
-  --shadow:0 30px 70px -34px rgba(16,32,56,.35);
-  --shadow-sm:0 14px 30px -18px rgba(16,32,56,.28);
-  --hud:rgba(0,102,159,.45);
+  --glow-b:rgba(0,163,255,.14); --glow-o:rgba(255,109,0,.12);
+  --shadow:0 2px 4px rgba(8,40,80,.06),0 16px 36px rgba(8,40,80,.13);
+  --shadow-sm:0 1px 2px rgba(8,40,80,.05),0 8px 24px rgba(8,40,80,.07);
+  --hud:rgba(0,94,158,.45);
   --star:0;
   color-scheme:light;
 }
@@ -120,3 +120,4 @@ html[data-theme="light"] :is(.hero,.cta-band,.site-footer,.viz){
 
 /* ---------- 6. Bootstrap bridge ---------- */
 html[data-theme]{--bs-body-bg:var(--bg);--bs-body-color:var(--text);--bs-border-color:var(--line);--bs-emphasis-color:var(--text);--bs-secondary-color:var(--muted);--bs-tertiary-bg:var(--surface-2);--bs-link-color:var(--blue-ink);--bs-link-hover-color:var(--orange-ink)}
+

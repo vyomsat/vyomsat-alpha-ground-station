@@ -1,0 +1,66 @@
+/* From vyomsat.com static/css/overrides/mobile.css, copied by hand. Keep in step with that file. */
+/* Phones (575.98px and below): use the narrow screen well. Smaller side gutters, tighter padding inside cards and
+   panels, and a slightly smaller type scale. Sits in the overrides layer, so it wins over the page files. */
+@media (max-width:575.98px){
+  :root{--fs-body:1rem;--fs-card:.9rem;--fs-cap:.8rem;--fs-lead:1.06rem;--fs-h2:1.55rem;--fs-h2-sm:1.4rem;--fs-h3-lg:1.18rem;--fs-h3:1.04rem;--fs-h3-sm:.96rem;--fs-kicker:.68rem;--fs-label:.64rem;--fs-code:.76rem}
+  body{font-size:1rem;line-height:1.65}
+  .container,.container-sm,.container-md,.container-lg,.container-xl,.container-xxl{--bs-gutter-x:1.75rem}
+  .row.g-4,.row.gx-4{--bs-gutter-x:1rem}.row.g-5,.row.gx-5{--bs-gutter-x:1.25rem}
+  .row.g-4,.row.gy-4{--bs-gutter-y:1rem}.row.g-5,.row.gy-5{--bs-gutter-y:1.25rem}
+
+  /* sections and the hero */
+  .section{padding:2.6rem 0}
+  .section.tight{padding:2rem 0}
+  .section.tut-main,.section.tight.tut-top{padding-top:1.4rem}
+  .hero{padding:calc(var(--header-h) + 1.6rem) 0 1.9rem}
+  .hero.hero-flush{padding-bottom:0}
+  .hero h1,h1.display,.h1{font-size:clamp(1.7rem,7.4vw,1.95rem);line-height:1.1}
+  .hero .lede p:first-child,.hero p.lead{font-size:var(--fs-lead)}
+  h2,.h2{font-size:var(--fs-h2)}
+  .head-row{margin-bottom:1.4rem}
+  .kicker{letter-spacing:.14em;margin-bottom:.7rem}
+  p.side{font-size:var(--fs-lead);line-height:1.55}
+  .hero-tag,.cv-tagline{font-size:1.18rem;line-height:1.35}
+
+  /* cards and panels */
+  .card-vs:not(.paper):not(.brain-card):not(.kseries),.card-vs.card-roomy,.card-vs.card-track,.card-vs.card-compact{padding:1.1rem 1rem}
+  :is(.mission,.legend-item,.route,.mail-card,.form-panel,.contact-person,.edition,.p-cell,.k-card){padding:1.1rem 1rem}
+  :is(.stream-card .sc-body,.person .bd,.person.compact .bd,.person-feature .bd,.brain-card .bd,.project .p-head,.paper .pbody){padding:1.1rem 1rem}
+  :is(.core-card,.step-card,.stage-card){padding:1.1rem 1rem}
+  .core-top{gap:.9rem}
+  .ic-tile{width:46px;height:46px;border-radius:14px;font-size:1.35rem;margin-bottom:1rem}
+  .ic-tile::before{inset:-5px;border-radius:18px}
+  :is(.card-vs,.mission,.stream-card,.person,.k-card,.step-card,.stage-card,.core-card) h3{margin-bottom:.45rem}
+  .bus-flow,.docs-cta{padding:1.1rem 1rem}
+  .docs-cta{gap:1.1rem}
+  .dcta-art{max-width:220px}
+  .fl-node{padding:.8rem .7rem}
+  .fl-buses span{font-size:.78rem}
+  .cta-band{padding:1.6rem 1.1rem}
+  .step-grid{gap:.8rem}
+
+  /* buttons and chips */
+  .btn{padding:.72rem 1.15rem;font-size:.74rem}
+  .btn-row{gap:.6rem}
+  .chip{font-size:.66rem}
+
+  /* footer */
+  .site-footer{padding:2.6rem 0 1.4rem}
+  .ft-grid{padding:1.6rem 0;gap:1.6rem}
+
+  /* documentation pages (VyomSat Alpha docs, tutorials, study) */
+  .tut .panel,.tut section.panel{padding:14px 12px}
+  .tut h2{font-size:1.2rem;gap:9px}
+  .tut h2 .num{width:30px;height:30px;font-size:.75rem}
+  .tut h3{margin:20px 0 8px;font-size:.98rem}
+  .tut p,.tut li{font-size:.9rem}
+  :is(.section-intro,.summary-item,.takeaway,.keyidea,.quiz-q,.yes,.no,.sensor-card,.widget-body,.mermaid-fig,.toc-card){padding:12px 13px}
+  .tut :is(.note,.warning,.danger,.ok),:is(p,div).note{padding:12px 13px;font-size:.86rem}
+  .tut .stat{padding:14px 14px}
+  .tut .stat .v{font-size:1.35rem}
+  :is(.acc-q,.acc-head){padding:12px 13px}
+  .step{padding:10px 12px 10px 48px}
+  .tut .table-scroll :is(th,td){padding:.6rem .7rem}
+  .tut .table-scroll td{font-size:.84rem}
+}
+

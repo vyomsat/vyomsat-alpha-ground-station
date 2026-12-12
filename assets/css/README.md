@@ -13,7 +13,7 @@ Basic and Advanced share everything here except the console files (`tokens/conso
 | Bundle | Loads on | Holds |
 |---|---|---|
 | `vendor` | documentation page | Bootstrap 5.3.3 and Phosphor icons 2.1.1, self-hosted and trimmed (see below) |
-| `vyomsat` | documentation page | the vyomsat.com tokens, the page defaults, the header, drawer, footer and button components, `overrides/core.css` |
+| `vyomsat` | documentation page | the vyomsat.com tokens, the page defaults, the header, drawer, footer and button components, `overrides/core.css`, `overrides/mobile.css` |
 | `page-docs` | documentation page | `tokens/docs.css`, `pages/docs.css`, `overrides/docs.css` |
 | `console` | console | `tokens/console.css`, `components/vs-shine.css`, `pages/console.css`, `overrides/console.css` |
 
@@ -55,7 +55,7 @@ Treat `overrides/` as a list to shrink, not to grow. Do not add new entries.
 
 These were copied by hand from the website repository (`static/css`, v69). When the vyomsat.com header, drawer, footer, buttons or tokens change, copy the change into both stations. Each file says where it came from in its first line.
 
-- Whole files: `tokens/tokens.css`, `components/buttons.css`, `components/header-nav.css`.
+- Whole files: `tokens/tokens.css`, `components/buttons.css`, `components/header-nav.css`, `overrides/mobile.css` (the phone tuning of vyomsat.com: 14px side gutters, tighter padding and slightly smaller type at 575.98px and below).
 - Extracts, with only the rules the header, drawer and footer use, under the vyomsat.com file names: `components/panels-glows.css`, `iconography.css`, `layout-rhythm.css`, `glass-shine.css`, `theme-light.css`, `scroller.css`, `modifiers.css`, `reveal-utilities.css`, and `overrides/core.css` (which also keeps every button rule).
 - `components/footer.css`: the footer part of `components/prose-404-footer.css`.
 - `base/chrome.css`: the element defaults of `base/base.css`, scoped with `:where(.site-header,.drawer,.drawer-scrim,.site-footer)` so they weigh the same as on vyomsat.com but reach only the header, drawer and footer. The documentation keeps its own defaults in `base/base.css`.

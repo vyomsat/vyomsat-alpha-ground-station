@@ -31,11 +31,11 @@
 }
 html[data-theme="light"] {
   --violet-ink:#5B47D6; --red-ink:#B4232F;
-  --sec-bg:linear-gradient(180deg,#FFFFFF 0%,#FBFCFE 100%);
-  --sec-line:rgba(12,28,48,.12);
-  --sec-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(16,32,56,.05),0 18px 40px -26px rgba(16,32,56,.35);
+  --sec-bg:#FFFFFF;
+  --sec-line:rgba(8,40,80,.07);
+  --sec-shadow:0 1px 2px rgba(8,40,80,.05),0 8px 24px rgba(8,40,80,.07);
   --toc-bg:rgba(255,255,255,.9); --toc-head-bg:rgba(255,255,255,.98);
-  --tile-bg:#F8FAFC;
+  --tile-bg:#F7F9FC;
   --tbl-bg:#FFFFFF; --tbl-line:rgba(255,109,0,.22); --td-line:#E8ECF1;
   --tbl-shadow:inset 0 1px 0 #fff,0 8px 22px -14px rgba(16,32,56,.28);
   --th-bg:linear-gradient(180deg,rgba(255,109,0,.13) 0%,rgba(255,109,0,.045) 100%); --th-line:rgba(255,109,0,.34); --th-ink:#9A5800;
@@ -44,7 +44,7 @@ html[data-theme="light"] {
   --id-cell-hover:linear-gradient(90deg,rgba(255,109,0,.19) 0%,rgba(255,109,0,.07) 100%);
   --id-code-bg:#FFFFFF; --id-code-line:rgba(179,71,0,.25);
   --ic-ink:#A84300; --ic-bg:rgba(255,109,0,.08); --ic-line:rgba(255,109,0,.22);
-  --code-plate:linear-gradient(180deg,#FAFBFD 0%,#F3F6F9 100%); --code-line:#E2E7EE; --code-text:#1B2A3E;
+  --code-plate:linear-gradient(180deg,#FAFBFD 0%,#F3F6F9 100%); --code-line:#E2E7EE; --code-text:#334050;
   --plate:radial-gradient(130% 90% at 50% -10%,rgba(255,109,0,.07) 0%,rgba(255,109,0,.02) 42%,rgba(255,109,0,0) 74%),linear-gradient(180deg,#FFFFFF 0%,#F5F8FB 100%);
   --plate-line:rgba(255,109,0,.22); --plate-line-hi:rgba(255,109,0,.42);
   --plate-shadow:inset 0 1px 0 #fff,0 10px 26px -18px rgba(16,32,56,.30);
